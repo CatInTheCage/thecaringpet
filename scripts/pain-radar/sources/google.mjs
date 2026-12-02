@@ -7,7 +7,7 @@
 // 注意（2026-11-24 实测）：webbridge evaluate 的 async/await 在部分页面（JSON 文本页等）会挂起，
 // 因此所有等待一律在 Node 侧 sleep，页面内只跑同步提取代码。
 import path from 'node:path';
-import { QUORA_QUERIES, SUGGEST_SEEDS, PAA_QUERIES, URLS, LIMITS, BUDGETS_MS } from '../config.mjs';
+import { QUORA_QUERIES, SUGGEST_SEEDS, SUGGEST_TRIGGER_SEEDS, PAA_QUERIES, URLS, LIMITS, BUDGETS_MS } from '../config.mjs';
 import { makeRun, finishRun, makeItem, makeQuote, makeError, makeEnvelope, writeJsonAtomic, ensureDir, sleep } from '../lib/runtime.mjs';
 
 const SUGGEST_JS = String.raw`(() => {
@@ -87,7 +87,9 @@ export async function collectGoogle({ wb, outDir, onlyTask = null, log = console
   };
 
   // === 1. Suggest（独立端点，不受 SERP block 影响） ===
-  for (const seed of SUGGEST_SEEDS) {
+  // lane: problem = 问题型种子；trigger = 商业触发词种子（alternative/vs/review，2026-11-30 新增）
+  for (const [lane, seeds] of [['problem', SUGGEST_SEEDS], ['trigger', SUGGEST_TRIGGER_SEEDS]]) {
+  for (const seed of seeds) {
     const id = `suggest:${seed}`;
     if (onlyTask && onlyTask !== id) continue;
     if (overBudget()) { envelope.runs.push(skipRun(id, { seed }, 'SKIPPED_TIME_BUDGET', '超过 google 路时间预算')); continue; }
@@ -116,12 +118,13 @@ export async function collectGoogle({ wb, outDir, onlyTask = null, log = console
         title: s,
         url: URLS.googleSuggest(seed),
         quotes: [makeQuote({ text: s, kind: 'search_query', url: URLS.googleSuggest(seed), raw_ref: { file: rawRel, pointer: `/items/${idx}` } })],
-        metadata: { seed, note: 'Google Suggest 联想词，非用户发帖原话' },
+        metadata: { seed, lane, note: 'Google Suggest 联想词，非用户发帖原话' },
         raw_ref: { file: rawRel, pointer: `/items/${idx}` },
       }));
     });
     envelope.runs.push(finishRun(r, started));
     log.log(`  → suggest "${seed}": ${r.items.length} 条`);
+  }
   }
 
   // === 2. PAA ===

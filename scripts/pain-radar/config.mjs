@@ -58,6 +58,24 @@ export const SUGGEST_SEEDS = [
   'how to slow down dog eating',
 ];
 
+// 商业触发词种子（2026-11-30 新增选题方向，源自仓鼠出海框架的词根×触发词系统）：
+// 品牌/产品词根 + 购买决策触发词（alternative / vs / review / worth it / problems）。
+// 问题型种子回答"用户哪里痛"，本组回答"用户拿着钱包在比较什么"——C 分天花板更高的选题来源。
+// 品牌词取自 AMAZON_ASINS 已覆盖产品 + 同 SERP 竞品；Suggest 对品牌词会自动补全
+// "reviews / vs / alternative / not working / problems" 等后缀，无需穷举。
+export const SUGGEST_TRIGGER_SEEDS = [
+  'surefeed alternative',
+  'surefeed microchip pet feeder',
+  'outward hound fun feeder',
+  'outward hound vs petsafe',
+  'petlibro alternative',
+  'petsafe smart feed',
+  'veken cat water fountain',
+  'lickimat vs',
+  'cat mate c500',
+  'closer pets mibowl',
+];
+
 export const PAA_QUERIES = [
   'cat refuses to eat but eats treats',
   'dog eats too fast then vomits',

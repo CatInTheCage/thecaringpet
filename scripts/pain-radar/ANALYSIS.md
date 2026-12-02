@@ -29,7 +29,7 @@
 | reddit | 晒宠/meme/纯标题（`metadata.title_only`）、非猫狗（鱼缸/乌龟 feeder 等）、与宠物痛点无关（中国食品安全等） | `body_kind:"selftext"` 的可引用正文；`top_comments` 有值时可引用评论（kind:"comment"） |
 | amazon | `rating` 为空的条目优先剔除 | **样本是 Top reviews（好评偏差）**：≤4 星优先；5 星只取含对比/抱怨信号的（"I had a metal slow feeder and…"、"the only bowl that actually…"里的旧方案不满）。频率表述不得外推为真实差评率 |
 | quora_question | 非 quora.com、Arduino 等技术 DIY、明显 SEO 垃圾问题 | 标题=用户提问原话可引用（标"问题标题"）；`serp_snippet` 是 Google 摘要不是回答全文 |
-| suggest / paa | 调查问卷残留、与宠物无关 | 只能标"搜索查询词" |
+| suggest / paa | 调查问卷残留、与宠物无关 | 只能标"搜索查询词"；suggest 条目带 `metadata.lane`：`problem`=问题型种子，`trigger`=商业触发词种子（品牌词+alternative/vs/review，见第 5 节末） |
 | trend | `list_type:"unknown"` 的不得写成"上升" | 相对热度非搜索量 |
 | gsc_context | — | **不是 Trends、不是上升数据**；引用列写 `—` |
 
@@ -66,7 +66,7 @@ console.log("audit done");
 - `网页.csv` 只用于判断现有页面整体表现与更新优先级。
 - 快照日期超过 45 天 → 时效佐证降级或不用。GSC 不额外加分，只影响 F/T 判断。
 
-## 4. 选题查重（33 篇，2026-11-24 清单）
+## 4. 选题查重（35 篇，2026-12-02 清单）
 
 每个候选选题标 **New / Update / Section** 之一：
 - **Update**：搜索意图已被某篇覆盖 → 更新该文（加厚/加 FAQ/换标题）。
@@ -86,8 +86,9 @@ console.log("audit done");
 | 自动喂食器选购 | best-automatic-cat-feeders-2026 |
 | 多猫偷粮/microchip | best-microchip-cat-feeders-2026、resident-cat-bullying-new-kitten |
 | 饮水机选购 | best-cat-water-fountains-2026 |
+| 饮水机清洁/生物膜/粉红膜 | how-to-clean-cat-water-fountain |
 | 陶瓷猫碗 | best-ceramic-cat-bowls-2026 |
-| lick mat / 嗅闻垫 / 益智玩具 | best-lick-mats-for-dogs、best-snuffle-mats-for-dogs-2026、best-puzzle-feeders-for-anxious-dogs |
+| lick mat / 嗅闻垫 / 益智玩具 | best-lick-mats-for-dogs、best-lick-mats-for-aggressive-chewers、best-snuffle-mats-for-dogs-2026、best-puzzle-feeders-for-anxious-dogs |
 | 猫不吃东西（老年/肾病） | senior-cat-kidney-disease |
 | 喂药 | how-to-give-a-cat-a-pill |
 | 猫年龄/寿命/老年护理 | cat-years-to-human-years、why-some-cats-live-to-20、adopting-a-senior-cat、senior-cat-pain-signs、when-to-say-goodbye-senior-cat |
@@ -110,7 +111,7 @@ Top3 若为 Update，标题给修订标题并标 `Update: /blog/<slug>/`，不�
 |---|---|---|
 | F 频率 | 30% | 1–2 单个弱信号；4–5 多条独立条目或两个平台；6–7 5–8 条且≥2 平台；8–9 ≥3 平台且有 GSC/Trends 佐证；10 多周多平台一致 |
 | P 痛苦度 | 25% | 1–2 好奇；3–4 轻微不便；5–6 反复清洁/浪费钱粮；7–8 漏餐、焦虑、破坏、明显健康担忧；9–10 紧急安全风险 |
-| C 商业契合 | 20% | 1–2 无伦理产品契合；3–4 间接；5–6 相邻类目；7–8 现有 ASIN 可解决部分；9–10 直接且诚实的购买决策 |
+| C 商业契合 | 20% | 1–2 无伦理产品契合；3–4 间接；5–6 相邻类目；7–8 现有 ASIN 可解决部分；9–10 直接且诚实的购买决策。**购买决策触发词加分**：需求落在 alternative / vs / review / worth it / problems 这类词形上（用户在最后比较阶段），且对应产品在我们 ASIN 覆盖或同 SERP 竞品内 → C 按 8–10 锚定 |
 | S 站点契合 | 15% | 1–2 偏站；5–6 护理健康；7–8 现有内容簇；9–10 核心变现簇且意图可区分 |
 | T 时效 | 10% | 1–2 无日期；5 近 30 天；7–8 近 7 天多次出现或 rising；9–10 Breakout/已核实紧急事件 |
 
@@ -121,6 +122,19 @@ Top3 若为 Update，标题给修订标题并标 `Update: /blog/<slug>/`，不�
 - 跨平台聚类的同一痛点用同一总分，各平台表内评分一致。
 - Top10 按总分降序；平分依次比独立平台数、P、C。
 - **Top3 必须 ≥2 个独立信号来源 + ≥1 条 Reddit/Amazon/Quora 真实文本证据**。
+
+### 商业触发词选题方向（2026-11-30 新增，每周必查）
+
+问题型痛点回答"用户哪里痛"，触发词痛点回答"**用户拿着钱包在比较什么**"。每周分析时单独扫描 `lane:"trigger"` 的 suggest 条目 + Quora/Suggest/GSC 中出现的以下词形：
+
+- `<产品名> alternative` / `<产品名> vs <产品名>` / `<产品名> review(s)` / `is <产品名> worth it` / `<产品名> problems` / `<产品名> not working`
+
+处理规则：
+
+1. 同一产品名的触发词信号 **≥2 个独立来源**（或同一来源 ≥3 个变体）→ 自动成为 Top10 候选，查重后按 New（对比/替代页）或 Section（挂对应 best-of 文）处理。
+2. 触发词证据的 C 分按上方锚定（8–10），但 F 分仍按实际证据数打——触发词稀缺时 F 低、总分不高是正常结果，**不为凑数上调 F**。
+3. 对标产品必须真实存在且我们未覆盖（或覆盖但排名差）；写"X alternative"页的前提是 X 的痛点在 Reddit/Amazon 证据里真实出现过（不满价格/功能缺陷/停产），禁止凭空写对比。
+4. 全站触发词页面缺口背景（2026-11-30 盘点）：已有 best-of ✅、vs ✅（ceramic-vs-plastic 一篇）、**alternative / 单品 review / worth-it 页 = 0**。触发词信号优先补这三类。
 
 ## 6. 报告模板（严格按此结构）
 
@@ -143,7 +157,7 @@ Top3 若为 Update，标题给修订标题并标 `Update: /blog/<slug>/`，不�
 （同八列；频率信号写"X/16 ASIN 出现同类抱怨"而非差评率）
 
 ## 4. Quora / Google 痛点（≥10 或 ⚠️；Quora≥2、PAA≥2）
-（同八列；Suggest/PAA 行的原话列标"搜索查询词"）
+（同八列；Suggest/PAA 行的原话列标"搜索查询词"；`lane:"trigger"` 的行在来源列标 🛒，商业触发词信号单独可读）
 
 ## 5. Google Trends / 需求趋势（≥10 或 ⚠️；GSC 降级时表头改名并注明）
 （同八列；GSC 降级行引用列写 —）
