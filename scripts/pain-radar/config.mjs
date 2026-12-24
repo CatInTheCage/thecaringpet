@@ -34,6 +34,11 @@ export const AMAZON_ASINS = [
   { asin: 'B0861N79XY', category: 'ceramic cat bowl', product: 'Y YHY Raised Cat Bowl' },
   { asin: 'B00O0UIPTY', category: 'microchip feeder', product: 'SureFeed Microchip Pet Feeder' },
   { asin: 'B09ZLJCYSR', category: 'microchip feeder', product: 'Closer Pets MiBowl CP500' },
+  // 丰容/焦虑簇（2026-12-21 主簇转向后新增，均来自已发布文的 ProductCard）
+  { asin: 'B07QYZ2YPH', category: 'snuffle mat', product: 'AWOOF Snuffle Mat 28"' },
+  { asin: 'B0CK87K3TT', category: 'snuffle mat', product: 'YOPSI Snuffle Mat for Large Breeds 39"' },
+  { asin: 'B07N1JYYCW', category: 'snuffle mat', product: 'AWOOF Pet Snuffle Mat' },
+  { asin: 'B0711Y9Y8W', category: 'puzzle feeder', product: 'Nina Ottosson by Outward Hound Dog Smart' },
 ];
 
 export const QUORA_QUERIES = [
