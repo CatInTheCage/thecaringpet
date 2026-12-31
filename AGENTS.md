@@ -193,6 +193,8 @@ Weekly Wednesday routine (manual trigger preferred; cron 09:07 Wed via `.claude/
 Retry one lane: `npm run pain -- --only=amazon` (after manually passing captcha/EdgeX Guard in Chrome). `radar:browser` / `radar:social` are retired from the weekly loop since 2026-11-24 (kept for ad-hoc deep research); the old Reddit top-week / Amazon BSR / Pinterest Trends lanes are gone. Legacy reports: `content-ideas/radar-YYYY-MM-DD.md` (merge helper `scripts/lib/radar-merge.mjs`, only used by legacy scripts).
 
 **Recall coverage check (automated since 2026-08-03):** `trending-radar.mjs` reads brand/alias tokens from `src/data/recalls.ts` and flags any Petful recall item not yet covered in the dataset as "疑似未收录" in the action section — those entries must be verified against the FDA notice and added to `recalls.ts` (the Pet Recall Checker's data source), with `lastVerified` set to that day. This keeps `/tools/pet-recall-checker/` current without a separate maintenance task.
+**Recall coverage check:** `trending-radar.mjs` 的旧 Petful 比对**数据源已停滞**（页面停在数月前旧条目，2026-12-31 实测漏报 2 条 FDA 新召回），仅作辅助提示且已在报告中标注"非 FDA 结论"。**权威周检命令：`npm run radar:fda`（`scripts/fda-recall-coverage.mjs`）**——直连或回退 webbridge 读 FDA 官方 Animal Recalls 表，按品牌/公司/特异性别名匹配 `recalls.ts`，并对"同品牌但公告日晚于库内记录"高亮提示（防旧条目掩盖新批次）；退出码 0=无待核实 / 1=有待补录项 / 2=UNVERIFIED（绝不视为全收录，已经阴性与阳性对照测试验证）。
+
 
 | Script | npm run | Needs | Sources |
 |---|---|---|---|

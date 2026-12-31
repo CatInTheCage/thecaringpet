@@ -283,7 +283,8 @@ async function main() {
       const uncovered = recallItemsShown.filter((it) => !recallCovered(it.title, tokens));
       const covered = recallItemsShown.length - uncovered.length;
       lines.push(`### 召回库覆盖检查（自动 · 提示层）`);
-      lines.push(`Petful 当前 ${recallItemsShown.length} 条：已收录进 \`src/data/recalls.ts\` ${covered} 条，疑似未收录 ${uncovered.length} 条`);
+      lines.push(`⚠️ **本检查仅比对 Petful 页面，仅供参考，不代表 FDA 全覆盖。** Petful 顶部条目日期停留在数月前（数据源更新停滞），2026-12-31 实测曾漏掉 2 条 FDA 官方新召回。权威核对请运行 \`npm run radar:fda\`（浏览器读 FDA 官方 Animal Recalls 表）。`);
+      lines.push(`Petful 当前 ${recallItemsShown.length} 条：已收录进 \`src/data/recalls.ts\` ${covered} 条，Petful 内疑似未收录 ${uncovered.length} 条（非 FDA 结论）`);
       for (const it of uncovered) {
         lines.push(`- ⚠️ 疑似未收录: **${it.title}** → 核实 FDA 公告原文后按 Recall 类型补进 \`src/data/recalls.ts\`（lastVerified 填当天）`);
       }
