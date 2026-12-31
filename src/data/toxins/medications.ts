@@ -1198,21 +1198,26 @@ export const medicationToxins: Toxin[] = [
 			},
 		},
 		description: 'Apoquel (oclacitinib) is an immunosuppressant for dog allergies — mildly toxic to dogs, moderately concerning for cats. Poison hotline reports of pet exposures are rising.',
-		sources: [PPH_POISONS, MERCK_TOXICOLOGY, ASPCA_POISON_CONTROL],
+		sources: [
+			PPH_POISONS,
+			MERCK_TOXICOLOGY,
+			ASPCA_POISON_CONTROL,
+			{ name: 'PPH — Top 10 Pet Poisons of 2026 (oclacitinib 300% call increase, chewables)', url: 'https://www.petpoisonhelpline.com/media-releases/top-10-pet-poisons-of-2026/' },
+		],
 		faqs: [
 			{
 				question: 'Why are Apoquel poisoning calls increasing?',
-				answer: 'Pet Poison Helpline reported a rise in toxin calls involving Apoquel (September 2026) as the allergy medication becomes more widely prescribed. It sits in purses, on counters, and in weekly pill organizers, and it smells like food to a dog. Because one bottle holds a month of tablets, a determined chewer can eat far more than a therapeutic dose.',
+				answer: 'Pet Poison Helpline reported a rise in oclacitinib exposure calls (September 2026) and, in its December 16, 2026 annual release, said calls involving oclacitinib grew by more than 300% between 2023 and 2025. In 2026 it debuted at #5 on PPH Top 10 Cat Poisons list by reported call volume, alongside dog overdose cases. PPH senior veterinary toxicologist Dr. Renee Schmid attributes the increase primarily to chewable, flavored tablets making the medication more enticing to pets, along with bottles and pill organizers left where pets can reach them. One bottle holds a month of doses, so a pet that eats the contents can ingest far more than a single prescribed dose — while PPH notes oclacitinib is considered very safe when given correctly as prescribed.',
 			},
 			{
 				question: 'Is Apoquel dangerous for cats?',
-				answer: 'Oclacitinib is labeled for dogs only. Cats are not routinely given it, and they appear more sensitive — an accidental dose (the classic case is a cat that knocks over the dog\'s bottle and eats the tablets) warrants a vet call even before symptoms. Watch for vomiting, drooling, lethargy, or wobbliness.',
+				answer: 'Oclacitinib is labeled for dogs. Cats are not routinely given it, and accidental ingestion is now common enough to place it at #5 on PPH 2026 Top 10 Cat Poisons list (by call volume) — PPH links cat exposures to flavored chewable tablets. Watch for vomiting, drooling, lethargy, wobbliness, or reduced appetite, and call a vet or poison hotline even before symptoms appear.',
 			},
 			{
 				question: 'What happens if a dog eats a whole bottle of Apoquel?',
 				answer: 'Doses above the therapeutic range mainly cause vomiting and diarrhea, but large overdoses suppress the immune system, which can lead to infections days or weeks later. Call a vet or poison hotline with the tablet strength and count eaten — they may recommend decontamination and monitoring. Watch for fever, sores, or worsening skin infections after the initial exposure.',
 			},
 		],
-		lastReviewed: '2026-10-16',
+		lastReviewed: '2026-12-31',
 	},
 ];

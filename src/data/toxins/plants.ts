@@ -1931,4 +1931,70 @@ export const plantToxins: Toxin[] = [
 		],
 		lastReviewed: '2026-10-16',
 	},
+	{
+		slug: 'alstroemeria',
+		name: 'Alstroemeria (Peruvian Lily)',
+		aliases: ['peruvian lily', 'lily of the incas', 'parrot lily', 'alstroemeria lily', 'astromeria', 'inca lily'],
+		category: 'plant',
+		species: {
+			dog: {
+				level: 'safe',
+				toxic: false,
+				symptoms: [
+					'PPH classifies Peruvian Lily (Alstroemeria) as non-toxic to pets',
+					'Any plant material can still cause mild, non-specific stomach upset (drooling, vomiting, or diarrhea)',
+					'Not expected to cause life-threatening toxicity',
+				],
+				firstAid: [
+					'Remove remaining plant material and rinse the mouth with water if chewed.',
+					'Offer water and monitor for mild vomiting or diarrhea.',
+					'First confirm the plant was really Alstroemeria and not a true lily (Lilium) or lily-of-the-valley — photo ID via a vet, poison hotline, or horticulturist helps.',
+				],
+				callVetIf: [
+					'You are not certain of the plant species (treat as a possible true-lily emergency until confirmed)',
+					'Persistent vomiting or diarrhea',
+				],
+			},
+			cat: {
+				level: 'safe',
+				toxic: false,
+				symptoms: [
+					'PPH classifies Peruvian Lily (Alstroemeria) as non-toxic',
+					'Mild stomach upset (drooling, vomiting, diarrhea) is possible after eating plant material',
+					'Unlike true lilies (Lilium), it is NOT expected to cause kidney failure — but misidentification is the real risk',
+				],
+				firstAid: [
+					'Wipe any plant bits from the mouth/fur and offer water; monitor for vomiting.',
+					'Identify the exact plant urgently: true lilies (Lilium, e.g. Easter, Tiger, Stargazer) cause fatal kidney failure in cats even from tiny amounts.',
+					'If you cannot positively confirm it is Alstroemeria, treat as a lily emergency and call a vet or poison hotline immediately.',
+				],
+				callVetIf: [
+					'Plant identity is uncertain or it could be a true lily (Lilium)',
+					'Persistent vomiting or refusal to eat',
+				],
+			},
+		},
+		description:
+			'Alstroemeria (Peruvian Lily, also called Lily of the Incas) is classified as non-toxic by Pet Poison Helpline and is not listed in the ASPCA toxic plants database. It shows up on PPH 2026 Top 10 Cat Poisons list by call volume — so it gets confused with deadly true lilies. Confirming the exact species matters far more than the common name "lily."',
+		sources: [
+			{ name: 'Pet Poison Helpline — Lilies, Lilies and More Lilies (Peruvian Lily entry)', url: 'https://www.petpoisonhelpline.com/uncategorized/lilies-lilies-and-more-lilies/' },
+			{ name: 'Pet Poison Helpline — Top 10 Pet Poisons of 2026 (call-volume list)', url: 'https://www.petpoisonhelpline.com/media-releases/top-10-pet-poisons-of-2026/' },
+			ASPCA_PLANTS,
+		],
+		faqs: [
+			{
+				question: 'Why is Alstroemeria on PPH Top 10 Cat Poisons list if it is non-toxic?',
+				answer: 'PPH Top 10 lists rank reported exposure calls (caller data), not how deadly a substance is. Alstroemeria has been on PPH cat list repeatedly (it is also #7 in 2026), yet PPH own lily comparison article states Peruvian Lilies are non-toxic and the ASPCA toxic plants database does not include it as a toxic plant. High call volume reflects how common it is in bouquets and how alarming the name "lily" sounds to owners.',
+			},
+			{
+				question: 'Is Alstroemeria the same as a true lily for cats?',
+				answer: 'No — and confusing them is the real danger. True lilies (Lilium species such as Easter, Tiger, Asiatic, and Stargazer lilies, plus daylilies) cause acute kidney failure in cats, where licking pollen off fur or drinking vase water can be enough. Alstroemeria is a different genus and PPH classifies it as non-toxic. Never rely on guessing from a nickname: if you cannot positively confirm the species, call a vet or poison hotline right away.',
+			},
+			{
+				question: 'Can dogs eat Alstroemeria leaves or flowers?',
+				answer: 'Peruvian Lily is not classed as toxic to dogs. Eating non-food plant material can still cause mild stomach upset such as vomiting or loose stool. The main precaution is making sure it is not misidentified true lily or lily-of-the-valley (which affects the heart), especially when mixed in a bouquet.',
+			},
+		],
+		lastReviewed: '2026-12-31',
+	},
 ];
